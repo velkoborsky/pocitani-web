@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#effaf9">
   <meta name="description" content="Na kuličkovém počítadle děti objevují desítky a jednotky, počítají do 100 a procvičují sčítání, odčítání i násobilku.">
-  <title>Kuličky · Počítání</title>
+  <title>Kuličky</title>
   <link rel="icon" href="./assets/logo-BbQtfZ9h.svg">
-  <script type="module" crossorigin src="./assets/index-DGs_LKew.js"></script>
+  <script type="module" crossorigin src="./assets/index-0s8xpBNU.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-Dqh2azqT.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-BP0PU4Td.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-DL17H6bq.css">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Kuličky">
@@ -99,6 +99,11 @@
           <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2068'%3e%3cdefs%3e%3clinearGradient%20id='frame'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23ffd086'/%3e%3cstop%20offset='1'%20stop-color='%23e8964e'/%3e%3c/linearGradient%3e%3cradialGradient%20id='blue'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%2374f6e1'/%3e%3cstop%20offset='.58'%20stop-color='%2317c1b2'/%3e%3cstop%20offset='1'%20stop-color='%23009086'/%3e%3c/radialGradient%3e%3cradialGradient%20id='red'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23ffb28a'/%3e%3cstop%20offset='.62'%20stop-color='%23ff775a'/%3e%3cstop%20offset='1'%20stop-color='%23e34c3b'/%3e%3c/radialGradient%3e%3cradialGradient%20id='light'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23fff'/%3e%3cstop%20offset='1'%20stop-color='%23d8cfc0'/%3e%3c/radialGradient%3e%3c/defs%3e%3crect%20x='7'%20y='6'%20width='70'%20height='56'%20rx='8'%20fill='%23fffdf4'/%3e%3cpath%20d='M7%2019H78M7%2034H78M7%2049H78'%20stroke='%23847967'%20stroke-width='3.6'/%3e%3cg%20fill='url(%23blue)'%20stroke='%2308887e'%20stroke-width='1.2'%3e%3ccircle%20cx='20'%20cy='19'%20r='6.8'/%3e%3ccircle%20cx='34.5'%20cy='19'%20r='6.8'/%3e%3ccircle%20cx='49'%20cy='19'%20r='6.8'/%3e%3c/g%3e%3cg%20fill='url(%23red)'%20stroke='%23dd5840'%20stroke-width='1.2'%3e%3ccircle%20cx='20'%20cy='34'%20r='6.8'/%3e%3ccircle%20cx='34.5'%20cy='34'%20r='6.8'/%3e%3c/g%3e%3cg%20fill='url(%23light)'%20stroke='%23bcae99'%20stroke-width='1.2'%3e%3ccircle%20cx='64'%20cy='34'%20r='6.8'/%3e%3ccircle%20cx='35'%20cy='49'%20r='6.8'/%3e%3ccircle%20cx='49.5'%20cy='49'%20r='6.8'/%3e%3ccircle%20cx='64'%20cy='49'%20r='6.8'/%3e%3c/g%3e%3cg%20stroke='%23ad622a'%20stroke-width='2.5'%20fill='url(%23frame)'%3e%3crect%20x='8'%20y='3'%20width='68'%20height='7.5'%20rx='3'/%3e%3crect%20x='8'%20y='57.5'%20width='68'%20height='7.5'%20rx='3'/%3e%3crect%20x='2.6'%20y='1.6'%20width='9'%20height='64.8'%20rx='4'/%3e%3crect%20x='72.4'%20y='1.6'%20width='9'%20height='64.8'%20rx='4'/%3e%3c/g%3e%3cpath%20d='M6%207v25M76%207v25'%20stroke='%23ffe0a6'%20stroke-width='2.5'%20stroke-linecap='round'/%3e%3c/svg%3e" alt="">
           <i data-icon="eye"></i>
         </button>
+        <div id="work-tools" role="group" aria-label="Vlastní počítadlo" hidden>
+          <button class="raised" id="work-reset" aria-label="Vrátit první číslo" title="Vrátit první číslo"><i data-icon="reset"></i></button>
+          <button class="raised" id="work-minus" aria-label="O jednu méně" title="O jednu méně"><i data-icon="minus"></i></button>
+          <button class="raised" id="work-plus" aria-label="O jednu více" title="O jednu více"><i data-icon="plus"></i></button>
+        </div>
       </div>
       <div id="model">
         <canvas aria-label="Počítadlo" role="img"></canvas>
@@ -178,6 +183,14 @@
     </div>
     <div>
       <div class="setting">
+        <h3 id="instrument-label">Typ počítadla</h3>
+        <div class="options instruments" role="group" aria-labelledby="instrument-label">
+          <button data-instrument="classic"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2068'%3e%3cdefs%3e%3clinearGradient%20id='frame'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23ffd086'/%3e%3cstop%20offset='1'%20stop-color='%23e8964e'/%3e%3c/linearGradient%3e%3cradialGradient%20id='blue'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%2374f6e1'/%3e%3cstop%20offset='.58'%20stop-color='%2317c1b2'/%3e%3cstop%20offset='1'%20stop-color='%23009086'/%3e%3c/radialGradient%3e%3cradialGradient%20id='red'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23ffb28a'/%3e%3cstop%20offset='.62'%20stop-color='%23ff775a'/%3e%3cstop%20offset='1'%20stop-color='%23e34c3b'/%3e%3c/radialGradient%3e%3cradialGradient%20id='light'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23fff'/%3e%3cstop%20offset='1'%20stop-color='%23d8cfc0'/%3e%3c/radialGradient%3e%3c/defs%3e%3crect%20x='7'%20y='6'%20width='70'%20height='56'%20rx='8'%20fill='%23fffdf4'/%3e%3cpath%20d='M7%2019H78M7%2034H78M7%2049H78'%20stroke='%23847967'%20stroke-width='3.6'/%3e%3cg%20fill='url(%23blue)'%20stroke='%2308887e'%20stroke-width='1.2'%3e%3ccircle%20cx='20'%20cy='19'%20r='6.8'/%3e%3ccircle%20cx='34.5'%20cy='19'%20r='6.8'/%3e%3ccircle%20cx='49'%20cy='19'%20r='6.8'/%3e%3c/g%3e%3cg%20fill='url(%23red)'%20stroke='%23dd5840'%20stroke-width='1.2'%3e%3ccircle%20cx='20'%20cy='34'%20r='6.8'/%3e%3ccircle%20cx='34.5'%20cy='34'%20r='6.8'/%3e%3c/g%3e%3cg%20fill='url(%23light)'%20stroke='%23bcae99'%20stroke-width='1.2'%3e%3ccircle%20cx='64'%20cy='34'%20r='6.8'/%3e%3ccircle%20cx='35'%20cy='49'%20r='6.8'/%3e%3ccircle%20cx='49.5'%20cy='49'%20r='6.8'/%3e%3ccircle%20cx='64'%20cy='49'%20r='6.8'/%3e%3c/g%3e%3cg%20stroke='%23ad622a'%20stroke-width='2.5'%20fill='url(%23frame)'%3e%3crect%20x='8'%20y='3'%20width='68'%20height='7.5'%20rx='3'/%3e%3crect%20x='8'%20y='57.5'%20width='68'%20height='7.5'%20rx='3'/%3e%3crect%20x='2.6'%20y='1.6'%20width='9'%20height='64.8'%20rx='4'/%3e%3crect%20x='72.4'%20y='1.6'%20width='9'%20height='64.8'%20rx='4'/%3e%3c/g%3e%3cpath%20d='M6%207v25M76%207v25'%20stroke='%23ffe0a6'%20stroke-width='2.5'%20stroke-linecap='round'/%3e%3c/svg%3e" alt="">Klasické</button>
+          <button data-instrument="soroban"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2078'%3e%3cdefs%3e%3clinearGradient%20id='wood'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23f8be74'/%3e%3cstop%20offset='1'%20stop-color='%23a95c2a'/%3e%3c/linearGradient%3e%3cpath%20id='bead'%20d='M-9%200%20-4-3.4H4L9%200%204%203.4H-4Z'%20stroke-linejoin='round'%20stroke-width='1.2'/%3e%3cg%20id='rod'%3e%3cpath%20d='M0%206V72'%20stroke='%23876142'%20stroke-width='3'/%3e%3cuse%20href='%23bead'%20y='12'/%3e%3cuse%20href='%23bead'%20y='35'/%3e%3cuse%20href='%23bead'%20y='43'/%3e%3cuse%20href='%23bead'%20y='60'/%3e%3cuse%20href='%23bead'%20y='68'/%3e%3c/g%3e%3c/defs%3e%3crect%20x='4'%20y='4'%20width='76'%20height='70'%20rx='5'%20fill='%23fffae5'%20stroke='url(%23wood)'%20stroke-width='7'/%3e%3cuse%20href='%23rod'%20x='20'%20fill='%23ffe1a0'%20stroke='%23af672c'/%3e%3cuse%20href='%23rod'%20x='42'%20fill='%232fcbc1'%20stroke='%23007777'/%3e%3cuse%20href='%23rod'%20x='64'%20fill='%23ff8561'%20stroke='%23c53d2b'/%3e%3cpath%20d='M7%2026H77'%20stroke='%23824323'%20stroke-width='6'/%3e%3ccircle%20cx='64'%20cy='26'%20r='2'%20fill='white'/%3e%3c/svg%3e" alt="">Soroban</button>
+        </div>
+        <p id="soroban-help" hidden>Počítají se kuličky u příčky. Horní má hodnotu 5, každá dolní 1. Vpravo jsou jednotky, vlevo desítky<span> a stovky</span>.</p>
+      </div>
+      <div class="setting">
         <h3>Český hlas</h3>
         <div class="options voices" role="group" aria-label="Český hlas">
           <button data-voice="anet"><i data-icon="play"></i>Anet</button>
@@ -193,7 +206,7 @@
     </div>
     <div>
       <div class="setting">
-        <h3>Počítadlo při procvičování</h3>
+        <h3>Počítadlo jako nápověda</h3>
         <div class="options">
           <button data-hint="auto"><i data-icon="alternate"></i>Střídavě</button>
           <button data-hint="always"><i data-icon="eye"></i>Vždy</button>
@@ -249,6 +262,11 @@
         <label id="both-crossing-option" hidden>Přechod přes desítku<select id="both-crossing">
           <option value="">Zvlášť</option><option value="yes">Ano</option><option value="no">Ne</option>
         </select></label>
+        <label id="manual-option" hidden><span><i data-icon="hand"></i>Dítě posouvá kuličky</span>
+          <select id="manual-abacus">
+            <option value="never">Nikdy</option><option value="sometimes">Někdy</option><option value="always">Vždy</option>
+          </select>
+        </label>
         <label id="duration-option">Ukázat na <span class="duration"><input type="number" id="duration" value="3" min="1" max="30" step="1" required> s</span></label>
         <label id="answers-option"><span>Počet odpovědí</span><select id="setup-choices"><option value="auto">Auto</option></select></label>
         <label>Přizpůsobovat obtížnost <input type="checkbox" role="switch" id="setup-auto"></label>
