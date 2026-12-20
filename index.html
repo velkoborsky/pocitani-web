@@ -7,9 +7,13 @@
   <meta name="description" content="Počítání do sta s českým hlasem a kuličkovým počítadlem.">
   <title>Kuličky · Počítání</title>
   <link rel="icon" href="./assets/logo-BbQtfZ9h.svg">
-  <script type="module" crossorigin src="./assets/index-CZK1ICxB.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/vendor-C4c0QNOP.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-BIgUXOLJ.css">
+  <script type="module" crossorigin src="./assets/index-CFkWPuJE.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/vendor-9_nKaLNY.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-DmQ48bR-.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Kuličky">
+  <meta name="mobile-web-app-capable" content="yes">
 </head>
 <body class="at-home">
   <div class="landscape" aria-hidden="true">
@@ -50,6 +54,11 @@
         </div>
         <button type="button" class="other" id="back-home" hidden><i data-icon="back"></i>Zpět k profilům</button>
       </form>
+      <div class="offline-tools" hidden>
+        <span role="status"><i data-icon="download"></i><span>Připravuji hlasy…</span></span>
+        <button type="button" class="install" aria-haspopup="dialog"><i data-icon="install"></i>Na plochu</button>
+        <button type="button" class="retry-offline" hidden><i data-icon="reset"></i>Zkusit znovu</button>
+      </div>
     </div>
     <div id="illustration" aria-hidden="true">
       <img class="sun" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20180%20180'%20fill='none'%3e%3cdefs%3e%3cradialGradient%20id='warm'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23ffe784'/%3e%3cstop%20offset='.7'%20stop-color='%23ffc635'/%3e%3cstop%20offset='1'%20stop-color='%23ffac17'/%3e%3c/radialGradient%3e%3c/defs%3e%3cpath%20d='M90%205V18M90%20162V175M5%2090H18M162%2090H175M30%2030l10%2010M140%20140l10%2010M30%20150l10-10M140%2040l10-10M58%2012l5%2012M117%20156l5%2012M12%20122l12-5M156%2063l12-5M12%2058l12%205M156%20117l12%205M58%20168l5-12M117%2024l5-12'%20stroke='%23ffc33a'%20stroke-width='9'%20stroke-linecap='round'/%3e%3ccircle%20cx='90'%20cy='90'%20r='60'%20fill='url(%23warm)'/%3e%3cpath%20d='M50%2064q7-11%2018-15'%20stroke='%23fff3b7'%20stroke-width='7'%20stroke-linecap='round'/%3e%3cpath%20d='M64%2085q6-10%2012%200m28%200q6-10%2012%200m-36%2012q10%2014%2020%200'%20stroke='%2370432c'%20stroke-width='5.6'%20stroke-linecap='round'/%3e%3cg%20fill='%23ff8852'%3e%3cellipse%20cx='57'%20cy='97'%20rx='9'%20ry='6'/%3e%3cellipse%20cx='123'%20cy='97'%20rx='9'%20ry='6'/%3e%3c/g%3e%3c/svg%3e" alt="">
@@ -135,6 +144,15 @@
     <div id="notice" hidden role="status"><i data-icon="mute"></i><span class="sr-only">Zvuk se nepodařilo přehrát. Klepni na reproduktor.</span></div>
   </main>
 
+  <dialog id="installation" aria-labelledby="install-title">
+    <div class="dialog-header">
+      <h2 id="install-title">Přidat na plochu</h2>
+      <button class="close" aria-label="Zavřít"><i data-icon="close"></i></button>
+    </div>
+    <p id="install-apple"><i data-icon="share"></i> V Safari otevři <b>Sdílet</b> a zvol <b>Přidat na plochu</b>. Pokud vidíš volbu <b>Otevřít jako webovou aplikaci</b>, zapni ji.</p>
+    <p id="install-other"><i data-icon="menu"></i> V nabídce prohlížeče vyber <b>Nainstalovat aplikaci</b> nebo <b>Přidat na plochu</b>.</p>
+    <p>Poprvé spusť Kuličky z plochy s internetem a počkej na <b>Připraveno offline</b>. Pak oba hlasy fungují i bez připojení.</p>
+  </dialog>
   <dialog id="picker" aria-labelledby="pick-title">
     <div class="dialog-header">
       <h2 id="pick-title"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2054%2054'%3e%3crect%20x='1'%20y='1'%20width='24'%20height='24'%20rx='6'%20fill='%230ca9a2'/%3e%3crect%20x='29'%20y='1'%20width='24'%20height='24'%20rx='6'%20fill='%23ff755c'/%3e%3crect%20x='1'%20y='29'%20width='24'%20height='24'%20rx='6'%20fill='%23f3ab1c'/%3e%3crect%20x='29'%20y='29'%20width='24'%20height='24'%20rx='6'%20fill='%23608ec8'/%3e%3cg%20stroke='white'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='3.2'%3e%3cpath%20d='M10%209l4-3v14m-3%200h6M37%209c2-6%2012-3%207%203l-7%207h9M9%2036c6-6%2012%203%204%205%208%200%204%2011-4%205M41%2034l-5%209h11m-3-4v9'/%3e%3c/g%3e%3c/svg%3e" alt="Vyber číslo"></h2>
