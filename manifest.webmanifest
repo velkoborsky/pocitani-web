@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Kuličky · Počítání do 100",
   "short_name": "Kuličky",
-  "description": "Počítání s kuličkami a českými hlasy Anet a Jana.",
+  "description": "Na kuličkovém počítadle děti objevují desítky a jednotky, počítají do 100 a procvičují sčítání, odčítání i násobilku.",
   "lang": "cs",
   "start_url": "./",
   "scope": "./",
