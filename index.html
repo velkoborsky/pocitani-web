@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#effaf9">
+  <meta name="description" content="Počítání do sta s českým hlasem a kuličkovým počítadlem.">
+  <title>Kuličky · Počítání</title>
+  <link rel="icon" href="./assets/logo-BbQtfZ9h.svg">
+  <script type="module" crossorigin src="./assets/index-CZK1ICxB.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/vendor-C4c0QNOP.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-BIgUXOLJ.css">
+</head>
+<body class="at-home">
+  <div class="landscape" aria-hidden="true">
+    <svg class="cloud left" viewBox="0 0 220 70">
+      <path d="M22 65C-8 65 0 33 33 34C39 11 67 11 79 24C101 -16 158 -1 161 33C193 26 219 43 213 57Q211 65 186 65Z"/>
+    </svg>
+    <svg class="cloud right" viewBox="0 0 170 65">
+      <path d="M23 60C-6 59 1 32 24 33C22 14 51 9 61 19C95 -26 144 15 134 34C161 26 186 60 146 60Z"/>
+    </svg>
+    <div class="meadow"></div>
+    <div class="bee"></div>
+  </div>
+
+  <header>
+    <div class="brand"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='64'%20height='64'%20viewBox='0%200%2064%2064'%3e%3cdefs%3e%3cradialGradient%20id='t'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%2365e5d8'/%3e%3cstop%20offset='.65'%20stop-color='%2313bbb5'/%3e%3cstop%20offset='1'%20stop-color='%23039790'/%3e%3c/radialGradient%3e%3cradialGradient%20id='r'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23ffab80'/%3e%3cstop%20offset='.7'%20stop-color='%23ff795c'/%3e%3cstop%20offset='1'%20stop-color='%23ed5748'/%3e%3c/radialGradient%3e%3cradialGradient%20id='s'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23ffdf68'/%3e%3cstop%20offset='.75'%20stop-color='%23ffbf29'/%3e%3cstop%20offset='1'%20stop-color='%23f8a211'/%3e%3c/radialGradient%3e%3c/defs%3e%3ccircle%20cx='32.5'%20cy='19'%20r='15.7'%20fill='url(%23s)'/%3e%3ccircle%20cx='17.5'%20cy='44.6'%20r='15.8'%20fill='url(%23t)'/%3e%3ccircle%20cx='47'%20cy='44.6'%20r='15.8'%20fill='url(%23r)'/%3e%3cg%20fill='%23fff'%20opacity='.8'%20transform='rotate(-36)'%3e%3cellipse%20cx='14'%20cy='24'%20rx='3.6'%20ry='1.9'/%3e%3cellipse%20cx='-13.5'%20cy='36'%20rx='4'%20ry='2.6'/%3e%3cellipse%20cx='10.5'%20cy='53.5'%20rx='4'%20ry='2.6'/%3e%3c/g%3e%3cg%20fill='%23293d4b'%3e%3cellipse%20cx='27'%20cy='18'%20rx='1.52'%20ry='2.1'/%3e%3cellipse%20cx='38'%20cy='18'%20rx='1.52'%20ry='2.1'/%3e%3c/g%3e%3cpath%20d='M29.5%2022q3%204%206%200'%20fill='none'%20stroke='%23293d4b'%20stroke-width='1.7'%20stroke-linecap='round'/%3e%3cg%20fill='%23ff8750'%3e%3cellipse%20cx='23'%20cy='21'%20rx='2.35'%20ry='1.55'/%3e%3cellipse%20cx='42'%20cy='21'%20rx='2.35'%20ry='1.55'/%3e%3c/g%3e%3c/svg%3e" alt="" width="58" height="58"><i data-icon="school"></i><span>Kuličky</span></div>
+    <div id="intro-range" hidden>
+      <div class="themes" role="group" aria-label="Vzhled"></div>
+      <span>Počítadlo do</span>
+      <div class="ranges" role="group" aria-label="Rozsah počítadla"></div>
+    </div>
+    <nav aria-label="Režim učení" hidden></nav>
+    <div class="tools" hidden>
+      <button class="tool raised" id="profile"></button>
+      <button class="tool raised" id="sound" aria-label="Vypnout zvuk"></button>
+      <button class="tool raised" id="settings" aria-label="Nastavení" title="Nastavení" aria-haspopup="dialog"><i data-icon="settings"></i></button>
+    </div>
+  </header>
+
+  <section id="welcome" aria-labelledby="welcome-title">
+    <div class="welcome-content">
+      <h1 id="welcome-title">Jak se jmenuješ?</h1>
+      <div id="profiles" hidden></div>
+      <form id="create">
+        <div id="avatars" class="avatar-options" role="group" aria-label="Vyber si obrázek"></div>
+        <div class="write-name">
+          <input id="name" aria-label="Jméno nebo přezdívka" placeholder="Jméno nebo přezdívka" autocomplete="off" maxlength="32" required pattern=".*\S.*">
+          <button type="submit" class="raised primary" aria-label="Začít" title="Začít"><i data-icon="next"></i></button>
+        </div>
+        <button type="button" class="other" id="back-home" hidden><i data-icon="back"></i>Zpět k profilům</button>
+      </form>
+    </div>
+    <div id="illustration" aria-hidden="true">
+      <img class="sun" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20180%20180'%20fill='none'%3e%3cdefs%3e%3cradialGradient%20id='warm'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23ffe784'/%3e%3cstop%20offset='.7'%20stop-color='%23ffc635'/%3e%3cstop%20offset='1'%20stop-color='%23ffac17'/%3e%3c/radialGradient%3e%3c/defs%3e%3cpath%20d='M90%205V18M90%20162V175M5%2090H18M162%2090H175M30%2030l10%2010M140%20140l10%2010M30%20150l10-10M140%2040l10-10M58%2012l5%2012M117%20156l5%2012M12%20122l12-5M156%2063l12-5M12%2058l12%205M156%20117l12%205M58%20168l5-12M117%2024l5-12'%20stroke='%23ffc33a'%20stroke-width='9'%20stroke-linecap='round'/%3e%3ccircle%20cx='90'%20cy='90'%20r='60'%20fill='url(%23warm)'/%3e%3cpath%20d='M50%2064q7-11%2018-15'%20stroke='%23fff3b7'%20stroke-width='7'%20stroke-linecap='round'/%3e%3cpath%20d='M64%2085q6-10%2012%200m28%200q6-10%2012%200m-36%2012q10%2014%2020%200'%20stroke='%2370432c'%20stroke-width='5.6'%20stroke-linecap='round'/%3e%3cg%20fill='%23ff8852'%3e%3cellipse%20cx='57'%20cy='97'%20rx='9'%20ry='6'/%3e%3cellipse%20cx='123'%20cy='97'%20rx='9'%20ry='6'/%3e%3c/g%3e%3c/svg%3e" alt="">
+      <svg class="sparks" viewBox="0 0 500 300" fill="#ffb940">
+        <path d="M56 2Q59 23 75 24Q59 27 56 46Q53 27 37 24Q53 21 56 2Z"/>
+        <path fill="#19b9ac" d="M23 32Q25 45 34 46Q25 48 23 59Q20 48 12 46Q20 44 23 32Z"/>
+        <circle fill="#ff7d5d" cx="88" cy="8" r="5"/>
+      </svg>
+    </div>
+  </section>
+  <div id="storage-error" role="alert" hidden>Ukládání v tomto prohlížeči není dostupné. Změny zůstanou jen do zavření stránky.</div>
+  <main data-screen="count" hidden>
+    <section class="stage">
+      <div id="number">
+        <div class="figure">
+          <svg class="rays" viewBox="0 0 55 58" fill="none" stroke="#ffb628" stroke-width="8" stroke-linecap="round" aria-hidden="true">
+            <path d="M7 10L25 29M44 5L43 21M5 45L19 48"/>
+          </svg>
+          <div class="digits" aria-live="polite" aria-atomic="true"></div>
+        </div>
+        <div class="word"></div>
+        <button id="breakdown"></button>
+      </div>
+      <div id="task" hidden>
+        <h1 class="sr-only"></h1>
+        <div id="sum" hidden></div>
+        <div id="target" hidden></div>
+        <div id="tile-field" hidden></div>
+        <div id="timer" role="timer" aria-label="Čas na zapamatování" hidden><i data-icon="eye"></i></div>
+        <div class="sound-prompt">
+          <button class="speaker raised" id="replay" aria-label="Přehrát zadání"><i data-icon="volume"></i></button>
+        </div>
+        <button id="turn" class="raised" aria-label="Prohodit činitele" title="Prohodit činitele" hidden><i data-icon="turn"></i></button>
+        <button id="group" class="raised primary" hidden></button>
+        <button class="raised" id="hint">
+          <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2068'%3e%3cdefs%3e%3clinearGradient%20id='frame'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23ffd086'/%3e%3cstop%20offset='1'%20stop-color='%23e8964e'/%3e%3c/linearGradient%3e%3cradialGradient%20id='blue'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%2374f6e1'/%3e%3cstop%20offset='.58'%20stop-color='%2317c1b2'/%3e%3cstop%20offset='1'%20stop-color='%23009086'/%3e%3c/radialGradient%3e%3cradialGradient%20id='red'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23ffb28a'/%3e%3cstop%20offset='.62'%20stop-color='%23ff775a'/%3e%3cstop%20offset='1'%20stop-color='%23e34c3b'/%3e%3c/radialGradient%3e%3cradialGradient%20id='light'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23fff'/%3e%3cstop%20offset='1'%20stop-color='%23d8cfc0'/%3e%3c/radialGradient%3e%3c/defs%3e%3crect%20x='7'%20y='6'%20width='70'%20height='56'%20rx='8'%20fill='%23fffdf4'/%3e%3cpath%20d='M7%2019H78M7%2034H78M7%2049H78'%20stroke='%23847967'%20stroke-width='3.6'/%3e%3cg%20fill='url(%23blue)'%20stroke='%2308887e'%20stroke-width='1.2'%3e%3ccircle%20cx='20'%20cy='19'%20r='6.8'/%3e%3ccircle%20cx='34.5'%20cy='19'%20r='6.8'/%3e%3ccircle%20cx='49'%20cy='19'%20r='6.8'/%3e%3c/g%3e%3cg%20fill='url(%23red)'%20stroke='%23dd5840'%20stroke-width='1.2'%3e%3ccircle%20cx='20'%20cy='34'%20r='6.8'/%3e%3ccircle%20cx='34.5'%20cy='34'%20r='6.8'/%3e%3c/g%3e%3cg%20fill='url(%23light)'%20stroke='%23bcae99'%20stroke-width='1.2'%3e%3ccircle%20cx='64'%20cy='34'%20r='6.8'/%3e%3ccircle%20cx='35'%20cy='49'%20r='6.8'/%3e%3ccircle%20cx='49.5'%20cy='49'%20r='6.8'/%3e%3ccircle%20cx='64'%20cy='49'%20r='6.8'/%3e%3c/g%3e%3cg%20stroke='%23ad622a'%20stroke-width='2.5'%20fill='url(%23frame)'%3e%3crect%20x='8'%20y='3'%20width='68'%20height='7.5'%20rx='3'/%3e%3crect%20x='8'%20y='57.5'%20width='68'%20height='7.5'%20rx='3'/%3e%3crect%20x='2.6'%20y='1.6'%20width='9'%20height='64.8'%20rx='4'/%3e%3crect%20x='72.4'%20y='1.6'%20width='9'%20height='64.8'%20rx='4'/%3e%3c/g%3e%3cpath%20d='M6%207v25M76%207v25'%20stroke='%23ffe0a6'%20stroke-width='2.5'%20stroke-linecap='round'/%3e%3c/svg%3e" alt="">
+          <i data-icon="eye"></i>
+        </button>
+      </div>
+      <div id="model">
+        <canvas aria-label="Počítadlo" role="img"></canvas>
+      </div>
+      <div id="tile-aid" hidden>
+        <div id="difference" aria-hidden="true"></div>
+        <button id="equation" aria-live="polite"></button>
+      </div>
+    </section>
+    <div id="controls">
+      <div class="steps" role="group" aria-label="Velikost kroku">
+        <button data-step="1" aria-pressed="true" aria-label="Po jedné" title="Po jedné"><span class="dot-one"></span>1</button>
+        <button data-step="10" aria-pressed="false" aria-label="Po desítkách" title="Po desítkách"><span class="dot-ten"></span>10</button>
+      </div>
+      <div class="buttons">
+        <button id="restart" class="raised extra" aria-label="Od začátku" title="Od začátku"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2056%2056'%20fill='none'%20stroke-width='5.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M9%2018A22%2022%200%201%201%207%2035M6%206l1%2014%2014-1'%20stroke='%23334f69'/%3e%3cellipse%20cx='29'%20cy='28.5'%20rx='6.6'%20ry='9.5'%20stroke='%23ff7157'/%3e%3c/svg%3e" alt=""></button>
+        <button id="prev" class="raised step" aria-label="Zpět" aria-keyshortcuts="ArrowLeft ArrowDown A S -" title="O jednu méně (←, ↓, A, S, −)"><i data-icon="back"></i></button>
+        <button id="repeat" class="raised speaker" aria-label="Poslechnout číslo" title="Poslechnout číslo"><i data-icon="volume"></i></button>
+        <button id="next" class="raised step primary" aria-label="Další"><i data-icon="next"></i></button>
+        <button id="pick" class="raised extra" aria-label="Vybrat číslo" title="Vybrat číslo" aria-haspopup="dialog"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2054%2054'%3e%3crect%20x='1'%20y='1'%20width='24'%20height='24'%20rx='6'%20fill='%230ca9a2'/%3e%3crect%20x='29'%20y='1'%20width='24'%20height='24'%20rx='6'%20fill='%23ff755c'/%3e%3crect%20x='1'%20y='29'%20width='24'%20height='24'%20rx='6'%20fill='%23f3ab1c'/%3e%3crect%20x='29'%20y='29'%20width='24'%20height='24'%20rx='6'%20fill='%23608ec8'/%3e%3cg%20stroke='white'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='3.2'%3e%3cpath%20d='M10%209l4-3v14m-3%200h6M37%209c2-6%2012-3%207%203l-7%207h9M9%2036c6-6%2012%203%204%205%208%200%204%2011-4%205M41%2034l-5%209h11m-3-4v9'/%3e%3c/g%3e%3c/svg%3e" alt=""></button>
+      </div>
+    </div>
+    <div id="practice" hidden>
+      <div id="making" hidden>
+        <button class="raised" id="clear" aria-label="Vynulovat počítadlo"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2056%2056'%20fill='none'%20stroke-width='5.2'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M9%2018A22%2022%200%201%201%207%2035M6%206l1%2014%2014-1'%20stroke='%23334f69'/%3e%3cellipse%20cx='29'%20cy='28.5'%20rx='6.6'%20ry='9.5'%20stroke='%23ff7157'/%3e%3c/svg%3e" alt=""></button>
+        <button class="raised" id="less" aria-label="O jednu méně"><i data-icon="minus"></i></button>
+        <button class="raised" id="more" aria-label="O jednu více"><i data-icon="plus"></i></button>
+        <button class="raised primary" id="confirm" aria-label="Zkontrolovat"><i data-icon="check"></i></button>
+      </div>
+      <div class="answers" role="group" aria-label="Vyber odpověď"></div>
+      <div class="feedback">
+        <div id="result" role="status">
+          <b id="direction" hidden></b>
+          <span class="reward" hidden><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2094%2072'%3e%3cdefs%3e%3clinearGradient%20id='sun'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23ffe982'/%3e%3cstop%20offset='.48'%20stop-color='%23ffce39'/%3e%3cstop%20offset='1'%20stop-color='%23ffae25'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20d='M41%208Q47-3%2053%208l8%2013%2014%203q12%202%204%2012L68%2047l2%2014q2%2011-9%207l-14-7-14%207q-11%204-9-7l2-14-11-11q-8-10%204-12l14-3Z'%20fill='url(%23sun)'%20stroke='%23eb9817'%20stroke-width='3'/%3e%3cg%20fill='%234a361d'%3e%3cellipse%20cx='37'%20cy='36'%20rx='3'%20ry='4'/%3e%3cellipse%20cx='57'%20cy='36'%20rx='3'%20ry='4'/%3e%3c/g%3e%3cpath%20d='M41%2043q6%208%2012%200'%20fill='none'%20stroke='%234a361d'%20stroke-linecap='round'%20stroke-width='3.5'/%3e%3cg%20fill='%23ff8865'%3e%3cellipse%20cx='30'%20cy='42'%20rx='4'%20ry='2.8'/%3e%3cellipse%20cx='64'%20cy='42'%20rx='4'%20ry='2.8'/%3e%3c/g%3e%3cpath%20d='M4%2013h10m-5-5v10M81%2057h10m-5-5v10'%20stroke='%23ffbd23'%20stroke-width='4'%20stroke-linecap='round'/%3e%3c/svg%3e" alt=""><i data-icon="correct"></i></span>
+          <span class="sr-only"></span>
+        </div>
+        <button id="another" class="raised" aria-label="Najít druhý způsob" title="Najít druhý způsob" hidden><i data-icon="split"></i><b>?</b></button>
+        <button id="continue" class="raised step primary" aria-label="Další úloha" title="Další úloha" hidden><i data-icon="next"></i></button>
+      </div>
+      <div class="round">
+        <span id="mix-indicator" title="Mix příkladů" role="img" aria-label="Mix příkladů" hidden><i data-icon="shuffle"></i></span>
+        <span id="level" class="sr-only"></span><span id="progress" role="img"></span>
+      </div>
+    </div>
+    <div id="notice" hidden role="status"><i data-icon="mute"></i><span class="sr-only">Zvuk se nepodařilo přehrát. Klepni na reproduktor.</span></div>
+  </main>
+
+  <dialog id="picker" aria-labelledby="pick-title">
+    <div class="dialog-header">
+      <h2 id="pick-title"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2054%2054'%3e%3crect%20x='1'%20y='1'%20width='24'%20height='24'%20rx='6'%20fill='%230ca9a2'/%3e%3crect%20x='29'%20y='1'%20width='24'%20height='24'%20rx='6'%20fill='%23ff755c'/%3e%3crect%20x='1'%20y='29'%20width='24'%20height='24'%20rx='6'%20fill='%23f3ab1c'/%3e%3crect%20x='29'%20y='29'%20width='24'%20height='24'%20rx='6'%20fill='%23608ec8'/%3e%3cg%20stroke='white'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='3.2'%3e%3cpath%20d='M10%209l4-3v14m-3%200h6M37%209c2-6%2012-3%207%203l-7%207h9M9%2036c6-6%2012%203%204%205%208%200%204%2011-4%205M41%2034l-5%209h11m-3-4v9'/%3e%3c/g%3e%3c/svg%3e" alt="Vyber číslo"></h2>
+      <button class="close" aria-label="Zavřít"><i data-icon="close"></i></button>
+    </div>
+    <div id="grid"></div>
+  </dialog>
+  <dialog id="preferences" aria-labelledby="prefs-title">
+    <div class="dialog-header">
+      <h2 id="prefs-title">Nastavení</h2>
+      <button id="edit-avatar" aria-haspopup="dialog"><span></span><i data-icon="edit"></i></button>
+      <button class="close" aria-label="Zavřít"><i data-icon="close"></i></button>
+    </div>
+    <div class="setting">
+      <h3 id="theme-label">Vzhled</h3>
+      <div class="themes" role="group" aria-labelledby="theme-label"></div>
+    </div>
+    <div class="setting">
+      <h3 id="capacity-label">Počítadlo do</h3>
+      <div id="capacity" class="ranges" role="group" aria-labelledby="capacity-label"></div>
+    </div>
+    <div>
+      <div class="setting">
+        <h3>Český hlas</h3>
+        <div class="options voices" role="group" aria-label="Český hlas">
+          <button data-voice="anet"><i data-icon="play"></i>Anet</button>
+          <button data-voice="jan"><i data-icon="play"></i>Jan</button>
+        </div>
+        <p id="voice-help">Klepnutím hlas vybereš a uslyšíš ukázku.</p>
+      </div>
+      <div class="setting">
+        <label for="explain">Desítky a jednotky
+          <select id="explain"><option value="manual">Na dotek</option><option value="auto">Občas</option><option value="often">Častěji</option></select>
+        </label>
+      </div>
+    </div>
+    <div>
+      <div class="setting">
+        <h3>Počítadlo při procvičování</h3>
+        <div class="options">
+          <button data-hint="auto"><i data-icon="alternate"></i>Střídavě</button>
+          <button data-hint="always"><i data-icon="eye"></i>Vždy</button>
+          <button data-hint="never"><i data-icon="hide"></i>Skrýt</button>
+        </div>
+      </div>
+      <div class="setting level-settings">
+        <label for="auto">Přizpůsobovat obtížnost <input type="checkbox" role="switch" id="auto"></label>
+        <p>Po pěti úlohách se obtížnost při 4–5 úspěších zvýší a při 0–1 sníží. U násobení se počítá první pokus bez pomoci.</p>
+        <label for="choice-count"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2054%2054'%3e%3crect%20x='1'%20y='1'%20width='24'%20height='24'%20rx='6'%20fill='%230ca9a2'/%3e%3crect%20x='29'%20y='1'%20width='24'%20height='24'%20rx='6'%20fill='%23ff755c'/%3e%3crect%20x='1'%20y='29'%20width='24'%20height='24'%20rx='6'%20fill='%23f3ab1c'/%3e%3crect%20x='29'%20y='29'%20width='24'%20height='24'%20rx='6'%20fill='%23608ec8'/%3e%3cg%20stroke='white'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%20stroke-width='3.2'%3e%3cpath%20d='M10%209l4-3v14m-3%200h6M37%209c2-6%2012-3%207%203l-7%207h9M9%2036c6-6%2012%203%204%205%208%200%204%2011-4%205M41%2034l-5%209h11m-3-4v9'/%3e%3c/g%3e%3c/svg%3e" alt="">Počet odpovědí
+          <select id="choice-count"><option value="auto">Auto</option></select>
+        </label>
+      </div>
+    </div>
+    <button class="other" id="history"><i data-icon="history"></i>Přehled odpovědí</button>
+    <button id="done" class="raised primary action"><i data-icon="check"></i>Hotovo</button>
+  </dialog>
+
+  <dialog id="avatar-picker" aria-labelledby="avatar-title" aria-describedby="avatar-name">
+    <div class="dialog-header">
+      <h2 id="avatar-title">Vyber si obrázek</h2>
+      <button class="close" aria-label="Zavřít"><i data-icon="close"></i></button>
+    </div>
+    <p id="avatar-name"></p>
+    <div id="avatar-options" class="avatar-options" role="group" aria-labelledby="avatar-title"></div>
+    <button id="save-avatar" class="raised primary action" aria-label="Uložit obrázek" title="Uložit obrázek"><i data-icon="check"></i></button>
+  </dialog>
+
+  <dialog id="setup" aria-labelledby="setup-title">
+    <div class="dialog-header">
+      <h2 id="setup-title"></h2>
+      <button class="close" aria-label="Zavřít"><i data-icon="close"></i></button>
+    </div>
+    <form id="configure">
+      <div class="example" aria-hidden="true"></div>
+      <div class="operations" role="group" aria-label="Početní operace" hidden>
+        <button type="button" data-operation="add"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2068'%3e%3cdefs%3e%3clinearGradient%20id='plus'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23ff976b'/%3e%3cstop%20offset='1'%20stop-color='%23ff6549'/%3e%3c/linearGradient%3e%3cradialGradient%20id='teal'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%236ceada'/%3e%3cstop%20offset='.6'%20stop-color='%231ec6b8'/%3e%3cstop%20offset='1'%20stop-color='%23069084'/%3e%3c/radialGradient%3e%3cradialGradient%20id='gold'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23ffe87d'/%3e%3cstop%20offset='.6'%20stop-color='%23ffc438'/%3e%3cstop%20offset='1'%20stop-color='%23ec9320'/%3e%3c/radialGradient%3e%3c/defs%3e%3ccircle%20cx='9'%20cy='34'%20r='7.6'%20fill='url(%23teal)'%20stroke='%23008982'%20stroke-width='2.2'/%3e%3ccircle%20cx='75'%20cy='34'%20r='7.6'%20fill='url(%23gold)'%20stroke='%23df8c17'%20stroke-width='2.2'/%3e%3cpath%20d='M42%2021V49M28%2035H56'%20stroke='%23c34232'%20stroke-width='15'%20stroke-linecap='round'/%3e%3cpath%20d='M42%2019V47M28%2033H56'%20stroke='url(%23plus)'%20stroke-width='12.5'%20stroke-linecap='round'/%3e%3cpath%20d='M6%2032l1.5-1.5M72%2032l1.5-1.5M40%2019v4'%20stroke='%23fff'%20stroke-width='3'%20opacity='.75'%20stroke-linecap='round'%20fill='none'/%3e%3c/svg%3e" alt="">Sčítání</button>
+        <button type="button" data-operation="subtract"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2068'%3e%3cdefs%3e%3clinearGradient%20id='plus'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23869fff'/%3e%3cstop%20offset='1'%20stop-color='%235976e0'/%3e%3c/linearGradient%3e%3cradialGradient%20id='teal'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%236ceada'/%3e%3cstop%20offset='.6'%20stop-color='%231ec6b8'/%3e%3cstop%20offset='1'%20stop-color='%23069084'/%3e%3c/radialGradient%3e%3cradialGradient%20id='gold'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23ffe87d'/%3e%3cstop%20offset='.6'%20stop-color='%23ffc438'/%3e%3cstop%20offset='1'%20stop-color='%23ec9320'/%3e%3c/radialGradient%3e%3c/defs%3e%3ccircle%20cx='9'%20cy='34'%20r='7.6'%20fill='url(%23teal)'%20stroke='%23008982'%20stroke-width='2.2'/%3e%3ccircle%20cx='75'%20cy='34'%20r='7.6'%20fill='url(%23gold)'%20stroke='%23df8c17'%20stroke-width='2.2'/%3e%3cpath%20d='M28%2035H56'%20stroke='%23394fac'%20stroke-width='15'%20stroke-linecap='round'/%3e%3cpath%20d='M28%2033H56'%20stroke='url(%23plus)'%20stroke-width='12.5'%20stroke-linecap='round'/%3e%3cpath%20d='M6%2032l1.5-1.5M72%2032l1.5-1.5'%20stroke='%23fff'%20stroke-width='3'%20opacity='.75'%20stroke-linecap='round'%20fill='none'/%3e%3c/svg%3e" alt="">Odčítání</button>
+        <button type="button" data-operation="both"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2068'%3e%3cdefs%3e%3clinearGradient%20id='warm'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23ffab70'/%3e%3cstop%20offset='1'%20stop-color='%23ff6047'/%3e%3c/linearGradient%3e%3clinearGradient%20id='cool'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%239bb6ff'/%3e%3cstop%20offset='1'%20stop-color='%23557ae4'/%3e%3c/linearGradient%3e%3cradialGradient%20id='teal'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%2376f7dc'/%3e%3cstop%20offset='1'%20stop-color='%23069084'/%3e%3c/radialGradient%3e%3cradialGradient%20id='gold'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23ffe990'/%3e%3cstop%20offset='1'%20stop-color='%23f0a218'/%3e%3c/radialGradient%3e%3c/defs%3e%3cg%20stroke-linecap='round'%20fill='none'%3e%3cpath%20d='M25%2012v28M11%2026h28'%20stroke='%23be4332'%20stroke-width='15'/%3e%3cpath%20d='M25%2010v28M11%2024h28'%20stroke='url(%23warm)'%20stroke-width='12.5'/%3e%3cpath%20d='M45%2051h28'%20stroke='%23354d9a'%20stroke-width='15'/%3e%3cpath%20d='M45%2049h28'%20stroke='url(%23cool)'%20stroke-width='12.5'/%3e%3ccircle%20cx='20'%20cy='58'%20r='7'%20fill='url(%23teal)'%20stroke='%23008982'%20stroke-width='2'/%3e%3ccircle%20cx='62'%20cy='18'%20r='8'%20fill='url(%23gold)'%20stroke='%23df8c17'%20stroke-width='2'/%3e%3cpath%20d='M23%2010v4m22%2032h6M17%2056l1.5-1.5M59%2016l2-2'%20stroke='white'%20opacity='.8'%20stroke-width='3'/%3e%3c/g%3e%3c/svg%3e" alt="">Obojí</button>
+      </div>
+      <div class="tile-modes" role="group" aria-label="Cvičení na násobení" hidden></div>
+      <div class="exercise-options">
+        <label>Rozsah <select id="limit"></select></label>
+        <label id="table-option" hidden><span>Násobky</span><select id="table"><option value="0">Různé</option></select></label>
+        <label id="detail-option" hidden>Obtížnost<select id="detail">
+          <option value="" hidden>Podle hry</option>
+          <option value="0">S obrázky</option>
+          <option value="1">Část skrytá</option>
+          <option value="2">Zpaměti</option>
+        </select></label>
+        <label id="operand-option"><span></span><select id="operand"><option value="" hidden>Zvlášť</option></select></label>
+        <label id="crossing-option">Povolit přechod přes desítku<input type="checkbox" role="switch" id="crossing"></label>
+        <label id="both-crossing-option" hidden>Přechod přes desítku<select id="both-crossing">
+          <option value="">Zvlášť</option><option value="yes">Ano</option><option value="no">Ne</option>
+        </select></label>
+        <label id="duration-option">Ukázat na <span class="duration"><input type="number" id="duration" value="3" min="1" max="30" step="1" required> s</span></label>
+        <label id="answers-option"><span>Počet odpovědí</span><select id="setup-choices"><option value="auto">Auto</option></select></label>
+        <label>Přizpůsobovat obtížnost <input type="checkbox" role="switch" id="setup-auto"></label>
+      </div>
+      <p id="setup-help"></p>
+      <button id="start" type="submit" class="raised primary action" aria-label="Začít cvičení"><i data-icon="play"></i></button>
+    </form>
+  </dialog>
+
+  <dialog id="report" aria-labelledby="report-title">
+    <div class="dialog-header">
+      <h2 id="report-title">Přehled odpovědí</h2>
+      <button class="close" aria-label="Zavřít"><i data-icon="close"></i></button>
+    </div>
+    <div class="report-top"><b id="report-name"></b><select id="filter" aria-label="Typ cvičení"><option value="">Všechna cvičení</option></select></div>
+    <div id="summary"></div>
+    <div id="entries"></div>
+    <button class="other" id="older"><i data-icon="more"></i>Starší odpovědi</button>
+    <p>Profil a odpovědi se ukládají jen v tomto prohlížeči.</p>
+  </dialog>
+</body>
+</html>
