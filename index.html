@@ -7,9 +7,9 @@
   <meta name="description" content="Na kuličkovém počítadle děti objevují desítky a jednotky, počítají do 100 a procvičují sčítání, odčítání i násobilku.">
   <title>Kuličky</title>
   <link rel="icon" href="./assets/logo-BbQtfZ9h.svg">
-  <script type="module" crossorigin src="./assets/index-DVUSP8-Y.js"></script>
+  <script type="module" crossorigin src="./assets/index-BeYs0L7g.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-DnKYatSx.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-CzU32zwD.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-ClghPuCV.css">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Kuličky">
@@ -159,6 +159,25 @@
         <span id="level" class="sr-only"></span><span id="progress" role="img"></span>
       </div>
     </div>
+    <section id="session-end" aria-labelledby="score-title" hidden>
+      <div class="prize" aria-hidden="true">
+        <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20240%20202'%3e%3cdefs%3e%3clinearGradient%20id='gold'%3e%3cstop%20stop-color='%23f8a320'/%3e%3cstop%20offset='.2'%20stop-color='%23ffe979'/%3e%3cstop%20offset='.47'%20stop-color='%23ffd33a'/%3e%3cstop%20offset='1'%20stop-color='%23f29217'/%3e%3c/linearGradient%3e%3clinearGradient%20id='base'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%233d6279'/%3e%3cstop%20offset='1'%20stop-color='%231b314b'/%3e%3c/linearGradient%3e%3cpath%20id='spark'%20d='M0-15Q1-2%2012%200Q1%202%200%2015Q-1%202-12%200Q-1-2%200-15'/%3e%3c/defs%3e%3cellipse%20cx='120'%20cy='189'%20rx='72'%20ry='7'%20fill='%236a4419'%20opacity='.11'/%3e%3cg%20stroke-linejoin='round'%20stroke-linecap='round'%3e%3cpath%20d='M76%2046H40Q32%2046%2035%2059Q42%20105%2093%20105M164%2046H200Q208%2046%20205%2059Q198%20105%20147%20105'%20stroke='%23d88115'%20stroke-width='16'%20fill='none'/%3e%3cpath%20d='M76%2045H40Q32%2045%2035%2058Q42%20104%2093%20104M164%2045H200Q208%2045%20205%2058Q198%20104%20147%20104'%20stroke='%23ffce41'%20stroke-width='10'%20fill='none'/%3e%3cpath%20d='M109%20112Q113%20146%2090%20150V163H150V150Q127%20146%20131%20112Z'%20fill='url(%23gold)'%20stroke='%23d68016'%20stroke-width='3'/%3e%3cpath%20d='M60%2034Q61%20124%20120%20125Q179%20124%20180%2034Z'%20fill='url(%23gold)'%20stroke='%23d68016'%20stroke-width='3'/%3e%3cpath%20d='M76%2051Q77%2079%2090%2095'%20stroke='%23fff4b1'%20stroke-width='7'%20fill='none'/%3e%3cpath%20d='M164%2070Q155%20109%20118%20116'%20stroke='%23d3720c'%20stroke-opacity='.32'%20stroke-width='6'%20fill='none'/%3e%3crect%20x='54'%20y='23'%20width='132'%20height='17'%20rx='8.5'%20fill='url(%23gold)'%20stroke='%23dc8214'%20stroke-width='3'/%3e%3cpath%20d='M64%2029H136'%20stroke='%23fff9cd'%20stroke-width='4'/%3e%3cpath%20d='M120%2051L129%2067L148%2070L134%2084L137%20102L120%2093L103%20102L106%2084L92%2070L111%2067Z'%20fill='%23fff6bb'%20stroke='%23e78b17'%20stroke-width='4'/%3e%3crect%20x='83'%20y='148'%20width='74'%20height='13'%20rx='6'%20fill='url(%23gold)'%20stroke='%23d78114'%20stroke-width='3'/%3e%3cpath%20d='M80%20159H160Q166%20159%20168%20165L173%20181Q174%20187%20167%20187H73Q66%20187%2067%20181L72%20165Q74%20159%2080%20159Z'%20fill='url(%23base)'%20stroke='%2318354b'%20stroke-width='3'/%3e%3crect%20x='94'%20y='166'%20width='52'%20height='14'%20rx='4'%20fill='url(%23gold)'/%3e%3c/g%3e%3cuse%20href='%23spark'%20transform='translate(30%2022)'%20fill='%23ffb725'/%3e%3cuse%20href='%23spark'%20transform='translate(201%20128)%20scale(1.3)'%20fill='%2300b6a2'/%3e%3cuse%20href='%23spark'%20transform='translate(44%20125)%20scale(.8)'%20fill='%23ff755c'/%3e%3cuse%20href='%23spark'%20transform='translate(209%2022)%20scale(.7)'%20fill='%23ff755c'/%3e%3ccircle%20cx='21'%20cy='110'%20r='4'%20fill='%2308b5a6'/%3e%3ccircle%20cx='221'%20cy='95'%20r='5'%20fill='%23ffba23'/%3e%3c/svg%3e" alt="">
+        <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2094%2072'%3e%3cdefs%3e%3clinearGradient%20id='sun'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23ffe982'/%3e%3cstop%20offset='.48'%20stop-color='%23ffce39'/%3e%3cstop%20offset='1'%20stop-color='%23ffae25'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20d='M41%208Q47-3%2053%208l8%2013%2014%203q12%202%204%2012L68%2047l2%2014q2%2011-9%207l-14-7-14%207q-11%204-9-7l2-14-11-11q-8-10%204-12l14-3Z'%20fill='url(%23sun)'%20stroke='%23eb9817'%20stroke-width='3'/%3e%3cg%20fill='%234a361d'%3e%3cellipse%20cx='37'%20cy='36'%20rx='3'%20ry='4'/%3e%3cellipse%20cx='57'%20cy='36'%20rx='3'%20ry='4'/%3e%3c/g%3e%3cpath%20d='M41%2043q6%208%2012%200'%20fill='none'%20stroke='%234a361d'%20stroke-linecap='round'%20stroke-width='3.5'/%3e%3cg%20fill='%23ff8865'%3e%3cellipse%20cx='30'%20cy='42'%20rx='4'%20ry='2.8'/%3e%3cellipse%20cx='64'%20cy='42'%20rx='4'%20ry='2.8'/%3e%3c/g%3e%3cpath%20d='M4%2013h10m-5-5v10M81%2057h10m-5-5v10'%20stroke='%23ffbd23'%20stroke-width='4'%20stroke-linecap='round'/%3e%3c/svg%3e" alt="">
+      </div>
+      <div class="scorecard">
+        <h2 id="score-title">Správně napoprvé</h2>
+        <div class="score" role="status" aria-atomic="true">
+          <strong id="session-correct"></strong><span>/</span><b id="session-total"></b>
+        </div>
+        <div id="session-marks" aria-hidden="true"></div>
+        <button id="session-again" class="raised primary" aria-label="Nové kolo" title="Nové kolo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4v5h5M3 9a9.3 9.3 0 1 1 .5 7.3"/>
+            <path d="M10.5 9.5v5.8l4.7-2.9z" fill="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </section>
     <div id="notice" hidden role="status"><i data-icon="mute"></i><span class="sr-only">Zvuk se nepodařilo přehrát. Klepni na reproduktor.</span></div>
   </main>
 
