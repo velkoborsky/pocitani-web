@@ -7,9 +7,9 @@
   <meta name="description" content="Na kuličkovém počítadle děti objevují desítky a jednotky, počítají do 100 a procvičují sčítání, odčítání i násobilku.">
   <title>Kuličky</title>
   <link rel="icon" href="./assets/logo-BbQtfZ9h.svg">
-  <script type="module" crossorigin src="./assets/index-C3T-QJw-.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/vendor-DxjcIkFm.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-D7eaM8cp.css">
+  <script type="module" crossorigin src="./assets/index-DVUSP8-Y.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/vendor-DnKYatSx.js">
+  <link rel="stylesheet" crossorigin href="./assets/style-CzU32zwD.css">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Kuličky">
@@ -142,6 +142,9 @@
         <button class="raised primary" id="confirm" aria-label="Zkontrolovat"><i data-icon="check"></i></button>
       </div>
       <div class="answers" role="group" aria-label="Vyber odpověď"></div>
+      <div id="pyramid-pick" role="img" aria-label="Vyber žlutý otazník">
+        <b>?</b><i data-icon="point"></i>
+      </div>
       <div class="feedback">
         <div id="result" role="status">
           <b id="direction" hidden></b>
@@ -259,6 +262,13 @@
       <div id="pyramid-levels" role="group" aria-label="Typ pyramidy" hidden></div>
       <div class="exercise-options">
         <label>Rozsah <select id="limit"></select></label>
+        <label id="guidance-option" hidden>Ukázat příklad
+          <select id="pyramid-guidance">
+            <option value="always">Vždy</option>
+            <option value="mix">Střídat</option>
+            <option value="request">Na požádání</option>
+          </select>
+        </label>
         <label id="table-option" hidden><span>Násobky</span><select id="table"><option value="0">Různé</option></select></label>
         <label id="detail-option" hidden>Obtížnost<select id="detail">
           <option value="" hidden>Podle hry</option>
