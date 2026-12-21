@@ -7,9 +7,9 @@
   <meta name="description" content="Na kuličkovém počítadle děti objevují desítky a jednotky, počítají do 100 a procvičují sčítání, odčítání i násobilku.">
   <title>Kuličky</title>
   <link rel="icon" href="./assets/logo-BbQtfZ9h.svg">
-  <script type="module" crossorigin src="./assets/index-CkhO4SOW.js"></script>
+  <script type="module" crossorigin src="./assets/index-C3T-QJw-.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-DxjcIkFm.js">
-  <link rel="stylesheet" crossorigin href="./assets/style-Cvv-unbc.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-D7eaM8cp.css">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Kuličky">
@@ -87,6 +87,8 @@
       <div id="task" hidden>
         <h1 class="sr-only"></h1>
         <div id="sum" hidden></div>
+        <div id="pyramid" role="group" aria-label="Pyramida" hidden></div>
+        <button id="pyramid-sum" hidden></button>
         <div id="target" hidden></div>
         <div id="tile-field" hidden></div>
         <div id="timer" role="timer" aria-label="Čas na zapamatování" hidden><i data-icon="eye"></i></div>
@@ -254,6 +256,7 @@
         <button type="button" data-operation="both"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2084%2068'%3e%3cdefs%3e%3clinearGradient%20id='warm'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%23ffab70'/%3e%3cstop%20offset='1'%20stop-color='%23ff6047'/%3e%3c/linearGradient%3e%3clinearGradient%20id='cool'%20x2='0'%20y2='1'%3e%3cstop%20stop-color='%239bb6ff'/%3e%3cstop%20offset='1'%20stop-color='%23557ae4'/%3e%3c/linearGradient%3e%3cradialGradient%20id='teal'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%2376f7dc'/%3e%3cstop%20offset='1'%20stop-color='%23069084'/%3e%3c/radialGradient%3e%3cradialGradient%20id='gold'%20cx='.35'%20cy='.2'%20r='.8'%3e%3cstop%20stop-color='%23ffe990'/%3e%3cstop%20offset='1'%20stop-color='%23f0a218'/%3e%3c/radialGradient%3e%3c/defs%3e%3cg%20stroke-linecap='round'%20fill='none'%3e%3cpath%20d='M25%2012v28M11%2026h28'%20stroke='%23be4332'%20stroke-width='15'/%3e%3cpath%20d='M25%2010v28M11%2024h28'%20stroke='url(%23warm)'%20stroke-width='12.5'/%3e%3cpath%20d='M45%2051h28'%20stroke='%23354d9a'%20stroke-width='15'/%3e%3cpath%20d='M45%2049h28'%20stroke='url(%23cool)'%20stroke-width='12.5'/%3e%3ccircle%20cx='20'%20cy='58'%20r='7'%20fill='url(%23teal)'%20stroke='%23008982'%20stroke-width='2'/%3e%3ccircle%20cx='62'%20cy='18'%20r='8'%20fill='url(%23gold)'%20stroke='%23df8c17'%20stroke-width='2'/%3e%3cpath%20d='M23%2010v4m22%2032h6M17%2056l1.5-1.5M59%2016l2-2'%20stroke='white'%20opacity='.8'%20stroke-width='3'/%3e%3c/g%3e%3c/svg%3e" alt="">Obojí</button>
       </div>
       <div class="tile-modes" role="group" aria-label="Cvičení na násobení" hidden></div>
+      <div id="pyramid-levels" role="group" aria-label="Typ pyramidy" hidden></div>
       <div class="exercise-options">
         <label>Rozsah <select id="limit"></select></label>
         <label id="table-option" hidden><span>Násobky</span><select id="table"><option value="0">Různé</option></select></label>
